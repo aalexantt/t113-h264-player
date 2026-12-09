@@ -21,9 +21,10 @@ toolchain/
 __pycache__/
 *.pyc
 
-# 编辑器
+# 编辑器 / 系统标记
 .vscode/
 .idea/
+.vmark/
 *.swp
 .DS_Store
 # 临时编译的测试产物（放根目录，别进仓库）
