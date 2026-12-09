@@ -56,8 +56,9 @@ DEPFLAGS := -MMD -MP
 CFLAGS  := -O2 -Wall -Wextra -std=gnu11 -D_GNU_SOURCE \
            -I$(CEDARC_INC) -I$(KERNEL_INC) -Isrc -I.
 
-# 链接用的 .so 从板子上 pull 下来放在 lib/（不进仓库，见 .gitignore）。
+# 链接用的 .so 放在 lib/，已随仓库一起分发（从板上真实库 pull 得到）。
 # 用板上真实的库做链接，才能保证结构体布局、符号版本和运行期一致。
+# 库若丢失，可执行 make pull-libs 重新从板上拉取。
 LIBDIR  := lib
 LDFLAGS := -L$(LIBDIR) -Wl,-rpath,/usr/lib -Wl,--allow-shlib-undefined
 # libvideoengine 提供 AddVDPlugin()，libVE 提供 VeInitialize()
@@ -184,7 +185,7 @@ check-env:
 	    exit 1; }
 	@test -d "$(LIBDIR)" || { \
 	    echo "错误：找不到 $(LIBDIR)/ 目录（链接用的厂商库）"; \
-	    echo "请先执行 make pull-libs 从板子上拉取"; \
+	    echo "lib/ 应随仓库一起分发；若丢失请执行 make pull-libs 从板子上重新拉取"; \
 	    exit 1; }
 
 deploy: $(TARGET)

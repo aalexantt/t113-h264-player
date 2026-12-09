@@ -55,7 +55,8 @@ main 线程 ── RequestPicture ── memops[23] 取 dma-buf fd ────�
 # 解压 SDK（只需要头文件，解压后约 200KB）
 tar -xzf Tina-Linux-20250105.tar.gz
 
-# 从板子上拉链接用的 .so（不进仓库）
+# lib/ 下的厂商 .so 已随仓库分发，通常无需再拉取。
+# 若 lib/ 丢失，才需要连上板子执行：
 make pull-libs
 ```
 
@@ -96,7 +97,7 @@ release/        最终可执行文件（已 strip）
 make tools      # 编译诊断工具到 release/tools/
 make clean      # 清掉 build/ 和 release/
 make deploy     # 推送到板子 /opt
-make pull-libs  # 从板子拉链接用的 .so
+make pull-libs  # 仅在 lib/ 丢失时从板子重新拉取 .so
 ```
 
 ### 3. 部署运行
@@ -296,9 +297,11 @@ mem 75/108M free 9M    可用内存 / 总量 / 账面空闲
 
 本项目代码为原创实现，可自由使用。
 
-**不包含** Allwinner 的预编译库（`libvdecoder.so` 等）和 SDK 源码——
-这些是厂商版权物，需自行从设备和 SDK 获取。`make pull-libs` 从设备上拉取，
-`lib/` 已加入 `.gitignore`。
+`lib/` 下的 Allwinner 预编译库（`libvdecoder.so` 等）已随仓库分发，接手人 clone 后
+可直接编译，无需先连板子。这些库来自板子上真实的运行时环境，保证 ABI 一致。
+若 `lib/` 丢失，可执行 `make pull-libs` 从板上重新拉取。
+
+SDK 源码（7.2 GB 原始包）不包含在仓库里，只从中提取的少量头文件随交付开发包分发。
 
 ## 文档
 
